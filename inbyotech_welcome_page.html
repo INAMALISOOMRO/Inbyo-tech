@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inbyotech — Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0a10;
+    color: #f0eee8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 520px; height: 520px; background: #1a0a4a; top: -160px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: #071a2e; bottom: -100px; right: -80px; }
+  .orb3 { width: 260px; height: 260px; background: #0d2440; top: 40%; left: 55%; }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(100, 160, 255, 0.1);
+    border: 1px solid rgba(100, 160, 255, 0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #82b4ff;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.7s ease both;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4e9bff;
+    animation: pulse 2s infinite;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 10vw, 6rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .logo span {
+    background: linear-gradient(135deg, #7ab4ff 0%, #c0a0ff 50%, #ff8ac0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .tagline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 300;
+    color: rgba(240, 238, 232, 0.55);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .domain-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 1.5rem 2.5rem;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .domain-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(100, 160, 255, 0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .domain-text .label { font-size: 11px; color: rgba(240,238,232,0.4); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+  .domain-text .url { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: #d0e8ff; }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 520px;
+    width: 100%;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .status-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 1.1rem 0.8rem;
+    text-align: center;
+  }
+  .status-item .icon { font-size: 22px; margin-bottom: 7px; display: block; }
+  .status-item .s-label { font-size: 11px; color: rgba(240,238,232,0.4); display: block; margin-bottom: 4px; }
+  .status-item .s-val { font-size: 13px; font-weight: 500; color: #e0ddd6; }
+  .check { color: #4ade80; }
+  .soon { color: #fbbf24; }
+
+  .cta-text {
+    font-size: 13px;
+    color: rgba(240,238,232,0.35);
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+  .cta-text strong { color: rgba(240,238,232,0.65); font-weight: 500; }
+
+  .footer {
+    position: absolute;
+    bottom: 1.5rem;
+    font-size: 11px;
+    color: rgba(240,238,232,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<div class="page">
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Domain Secured
+  </div>
+
+  <h1 class="logo"><span>inbyotech</span></h1>
+
+  <p class="tagline">Something exciting is being built. Our new home on the internet is officially ours — and we're just getting started.</p>
+
+  <div class="domain-card">
+    <div class="domain-icon">🌐</div>
+    <div class="domain-text">
+      <div class="label">Official Domain</div>
+      <div class="url">inbyotech.com</div>
+    </div>
+  </div>
+
+  <div class="status-grid">
+    <div class="status-item">
+      <span class="icon">✅</span>
+      <span class="s-label">Domain</span>
+      <span class="s-val check">Registered</span>
+    </div>
+    <div class="status-item">
+      <span class="icon">🔒</span>
+      <span class="s-label">SSL / HTTPS</span>
+      <span class="s-val soon">Soon</span>
+    </div>
+    <div class="status-item">
+      <span class="icon">🚀</span>
+      <span class="s-label">Launch</span>
+      <span class="s-val soon">Coming</span>
+    </div>
+  </div>
+
+  <p class="cta-text">Stay tuned — <strong>big things are coming from inbyotech.</strong></p>
+
+  <div class="footer">© 2026 inbyotech — All rights reserved</div>
+
+</div>
+
+</body>
+</html>
